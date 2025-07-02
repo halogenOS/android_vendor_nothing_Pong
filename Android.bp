@@ -30580,6 +30580,7 @@ cc_prebuilt_library_shared {
                 "libbinder",
                 "libgui",
                 "libwfdsinksm",
+                "libaudioclient_shim",
                 "libmmosal",
                 "libwfdcommonutils",
                 "libwfdconfigutils",
