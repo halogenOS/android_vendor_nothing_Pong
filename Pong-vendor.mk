@@ -50,9 +50,6 @@ PRODUCT_COPY_FILES += \
     vendor/nothing/Pong/proprietary/vendor/etc/batching.conf:$(TARGET_COPY_OUT_VENDOR)/etc/batching.conf \
     vendor/nothing/Pong/proprietary/vendor/etc/camera/CFR_para4_Nothing_M_v100-8_AI.bin:$(TARGET_COPY_OUT_VENDOR)/etc/camera/CFR_para4_Nothing_M_v100-8_AI.bin \
     vendor/nothing/Pong/proprietary/vendor/etc/camera/CFR_para4_Nothing_UW_v101-5_AI.bin:$(TARGET_COPY_OUT_VENDOR)/etc/camera/CFR_para4_Nothing_UW_v101-5_AI.bin \
-    vendor/nothing/Pong/proprietary/vendor/etc/camera/arc_ghz_data1.bin:$(TARGET_COPY_OUT_VENDOR)/etc/camera/arc_ghz_data1.bin \
-    vendor/nothing/Pong/proprietary/vendor/etc/camera/arc_ghz_data2.bin:$(TARGET_COPY_OUT_VENDOR)/etc/camera/arc_ghz_data2.bin \
-    vendor/nothing/Pong/proprietary/vendor/etc/camera/arc_ghz_data3.bin:$(TARGET_COPY_OUT_VENDOR)/etc/camera/arc_ghz_data3.bin \
     vendor/nothing/Pong/proprietary/vendor/etc/camera/camerainfo.xml:$(TARGET_COPY_OUT_VENDOR)/etc/camera/camerainfo.xml \
     vendor/nothing/Pong/proprietary/vendor/etc/camera/camxoverridesettings.txt:$(TARGET_COPY_OUT_VENDOR)/etc/camera/camxoverridesettings.txt \
     vendor/nothing/Pong/proprietary/vendor/etc/camera/decision.json:$(TARGET_COPY_OUT_VENDOR)/etc/camera/decision.json \
@@ -640,13 +637,6 @@ PRODUCT_COPY_FILES += \
     vendor/nothing/Pong/proprietary/vendor/gpu/kbc/sequence_manifest.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/sequence_manifest.bin \
     vendor/nothing/Pong/proprietary/vendor/gpu/kbc/unified_kbcs_64.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/unified_kbcs_64.bin \
     vendor/nothing/Pong/proprietary/vendor/gpu/kbc/unified_ksqs.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/unified_ksqs.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_calibration_uw.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_calibration_uw.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_calibration_wt.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_calibration_wt.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_dc_calibration_t.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_dc_calibration_t.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_dc_calibration_u.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_dc_calibration_u.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_dc_calibration_w.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_dc_calibration_w.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_dualcam_calibration.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_dualcam_calibration.bin \
-    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_uw_golden_calibration.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_uw_golden_calibration.bin \
     vendor/nothing/Pong/proprietary/vendor/lib64/camera/com.qti.sensormodule.agenda_qtech_imx615_front.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/com.qti.sensormodule.agenda_qtech_imx615_front.bin \
     vendor/nothing/Pong/proprietary/vendor/lib64/camera/com.qti.sensormodule.agenda_qtech_imx890_wide.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/com.qti.sensormodule.agenda_qtech_imx890_wide.bin \
     vendor/nothing/Pong/proprietary/vendor/lib64/camera/com.qti.sensormodule.agenda_qtech_s5kjn1_uw.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/com.qti.sensormodule.agenda_qtech_s5kjn1_uw.bin \
@@ -730,10 +720,6 @@ PRODUCT_PACKAGES += \
     com.qti.sensor.s5k5e9yu05 \
     com.qti.sensor.s5k5e9yx04 \
     com.qti.sensor.s5kjd1sp \
-    com.arcsoft.node.hdr \
-    com.arcsoft.node.picauto \
-    com.arcsoft.node.smooth_transition \
-    com.arcsoft.node.videosn \
     com.bots.node.vendortagwrite \
     com.morpho.node.previeweis \
     com.morpho.node.videoeis \
@@ -804,36 +790,18 @@ PRODUCT_PACKAGES += \
     com.qtistatic.stats.pdlib \
     libdepthmapwrapper \
     libdepthmapwrapper_secure \
-    com.nothing.node.aimoon \
-    com.nothing.node.aisr \
     com.nothing.node.b2y \
-    com.nothing.node.beauty \
-    com.nothing.node.bokehhdr \
     com.nothing.node.cfr \
-    com.nothing.node.darkvision \
-    com.nothing.node.dehaze \
     com.nothing.node.dmp \
     com.nothing.node.filter \
-    com.nothing.node.frmselect \
-    com.nothing.node.frt \
     com.nothing.node.jpeg \
     com.nothing.node.jpegr \
-    com.nothing.node.ldc \
     com.nothing.node.memcpy \
     com.nothing.node.mmf \
     com.nothing.node.motioncapture \
     com.nothing.node.p2y \
-    com.nothing.node.portrait \
-    com.nothing.node.rawhdr \
-    com.nothing.node.rawhdrfront \
-    com.nothing.node.rawsr \
-    com.nothing.node.supernight \
-    com.nothing.node.superportraitnight \
-    com.nothing.node.turbonight \
-    com.nothing.node.turbonightfront \
     com.nothing.node.watermark \
     com.nothing.node.y2y \
-    com.nothing.node.yuvhdr \
     camx.device@3.2-impl \
     camx.device@3.3-impl \
     camx.device@3.4-ext-impl \
@@ -980,35 +948,6 @@ PRODUCT_PACKAGES += \
     libalCFR \
     libapengine \
     libappclassifier \
-    libarcsoft_ai_moon \
-    libarcsoft_aiscenedetection \
-    libarcsoft_base_utils \
-    libarcsoft_beautyshot \
-    libarcsoft_dark_vision_raw \
-    libarcsoft_dehaze \
-    libarcsoft_dual_sat \
-    libarcsoft_dual_zoomtranslator \
-    libarcsoft_dualcam_refocus_image \
-    libarcsoft_dualcam_refocus_preview \
-    libarcsoft_dualcam_refocus_video \
-    libarcsoft_facialrestoration \
-    libarcsoft_hdr_detection \
-    libarcsoft_high_dynamic_range \
-    libarcsoft_lensstaindetection \
-    libarcsoft_mcxmflpolicy \
-    libarcsoft_native_hdrbokeh_engine \
-    libarcsoft_night_video \
-    libarcsoft_panorama \
-    libarcsoft_portrait_distortion_correction \
-    libarcsoft_portrait_super_night_raw \
-    libarcsoft_qnnhtp \
-    libarcsoft_singlecam_bokeh \
-    libarcsoft_super_night_raw \
-    libarcsoft_t_hdr_raw \
-    libarcsoft_t_hdr_raw_front \
-    libarcsoft_tfp_grf \
-    libarcsoft_turbo_fusion_raw_portrait_super_night \
-    libarcsoft_turbo_fusion_raw_super_night \
     libaudio_log_utils \
     libbacklight-calib \
     libbatching \
@@ -1106,7 +1045,6 @@ PRODUCT_PACKAGES += \
     libhdrdynamic \
     libhdrdynamicootf \
     libhme \
-    libhyperzoom.arcsoft \
     libidl \
     libipebpsstriping \
     libipebpsstriping170 \
@@ -1178,7 +1116,6 @@ PRODUCT_PACKAGES += \
     libmorpho_RapidEffect \
     libmorpho_RawDeepDenoise \
     libmorpho_video_stabilizer \
-    libmouth_mask_detection.arcsoft \
     libmpbase \
     libnanopb \
     libnative-api \
@@ -1370,7 +1307,6 @@ PRODUCT_PACKAGES += \
     libssd \
     libstandbyfeature \
     libsubsystem_control \
-    libsuperresolution_raw.arcsoft \
     libswregistrationalgo \
     libsynergy_loc_api \
     libsynx \
@@ -1660,7 +1596,6 @@ PRODUCT_PACKAGES += \
     vendor_lib_rfsa_adsp_libadsp_jpege_skel_so \
     vendor_lib_rfsa_adsp_libapn_dsp_skel_so \
     vendor_lib_rfsa_adsp_libarc_htp_driver_skel_so \
-    vendor_lib_rfsa_adsp_libarcsoft_beauty_hvx_skel_so \
     vendor_lib_rfsa_adsp_libbitml_nsp_skel_so \
     vendor_lib_rfsa_adsp_libbitml_nsp_v2_skel_so \
     vendor_lib_rfsa_adsp_libcamera_nn_skel_so \
