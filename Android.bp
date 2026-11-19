@@ -8,6 +8,96 @@ soong_namespace {
         "vendor/qcom/opensource/dataservices",
     ],
 }
+
+package {
+    default_applicable_licenses: ["Pong-unfree"],
+    default_public_source: "Pong-muppets",
+}
+
+license {
+    name: "Pong-unfree",
+    license_kinds: ["unfree"],
+}
+
+public_source {
+    name: "Pong-muppets",
+    git: "https://github.com/TheMuppets/proprietary_vendor_nothing_Pong",
+    commit: "1dc6e7ff9f25c8e7028132e20536bc9e6de3d56d",
+}
+
+// The firmware release B4.1-261014-1615 of Pong in the nothing_archive collection, the firmware of
+// this tree, the images of its logical partitions in three 7z parts. The declarations of its files
+// list the fixups that device/nothing/Pong/extract-files.py makes on them.
+public_source {
+    name: "Pong-firmware",
+    image_archive_parts: [
+        {
+            url: "https://github.com/spike0en/nothing_archive/releases/download/Pong_B4.1-261014-1615/Pong_B4.1-261014-1615-image-logical.7z.001",
+            sha256: "266ebd79c38187ca8cb392afc0cb3f76046a469cb47fb2942730f034a1b69e82",
+            size: 2097152000,
+        },
+        {
+            url: "https://github.com/spike0en/nothing_archive/releases/download/Pong_B4.1-261014-1615/Pong_B4.1-261014-1615-image-logical.7z.002",
+            sha256: "ed177e3ebab7b934dda4bc2dd99f867f2d0b31e36f7265155cfd9552408b5ab4",
+            size: 2097152000,
+        },
+        {
+            url: "https://github.com/spike0en/nothing_archive/releases/download/Pong_B4.1-261014-1615/Pong_B4.1-261014-1615-image-logical.7z.003",
+            sha256: "67ff482c623a52cbce5c403e63eb1654aa751cdf352c1d70183c1b7649b1be41",
+            size: 550475537,
+        },
+    ],
+}
+
+// The images of the firmware partitions of the same release, in one 7z file. The radio images of
+// this tree are whole images in it.
+public_source {
+    name: "Pong-firmware-radio",
+    image_archive_parts: [
+        {
+            url: "https://github.com/spike0en/nothing_archive/releases/download/Pong_B4.1-261014-1615/Pong_B4.1-261014-1615-image-firmware.7z",
+            sha256: "dc73cad9c79673791b18cb203ceb6c8e8b6132a4ca0c5354042c60070b6d30ed",
+            size: 88255207,
+        },
+    ],
+}
+
+public_source {
+    name: "Pong-Szmazwidi-07f29d8",
+    git: "https://github.com/Szmazwidi/android_vendor_nothing_Pong",
+    commit: "07f29d8fac64862fc630f328f73f51126bc7d599",
+}
+
+public_source {
+    name: "Pong-Szmazwidi-1437d0f",
+    git: "https://github.com/Szmazwidi/android_vendor_nothing_Pong",
+    commit: "1437d0f26349313e9eb5bf5249edf0ae0a4415d9",
+}
+
+public_source {
+    name: "Pong-Szmazwidi-2d9cdee",
+    git: "https://github.com/Szmazwidi/android_vendor_nothing_Pong",
+    commit: "2d9cdee65721c8f79714a5745c5c9f4377d3ece8",
+}
+
+public_source {
+    name: "Pong-Szmazwidi-5db45f2",
+    git: "https://github.com/Szmazwidi/android_vendor_nothing_Pong",
+    commit: "5db45f2ba0d26f596d61223315022dfb03afe768",
+}
+
+public_source {
+    name: "Pong-Szmazwidi-b55cfb3",
+    git: "https://github.com/Szmazwidi/android_vendor_nothing_Pong",
+    commit: "b55cfb3cb27a46449da37aa0d066a3fc585b9123",
+}
+
+public_source {
+    name: "Pong-Thunderstorm1708-7724eb8",
+    git: "https://github.com/Thunderstorm1708/vendor_nothing_Pong",
+    commit: "7724eb84c8692f7265c42aadaaefa481db8126fa",
+}
+
 cc_prebuilt_library_shared {
     name: "vendor.qti.diaghal-V1-ndk",
     owner: "nothing",
@@ -2400,6 +2490,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camera/components/com.morpho.node.previeweis.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camera/components/com.morpho.node.previeweis.so",
+                sha256: "44e0d3a887c79c5d2ead847c5ca13fa999ee87ce6938ae35e350c0f734bc3d7a",
+                size: 332968,
+            },
             shared_libs: [
                 "libc++",
                 "libcutils",
@@ -2450,6 +2546,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camera/components/com.morpho.node.videoeis.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camera/components/com.morpho.node.videoeis.so",
+                sha256: "f4b5bb1f0377a0f5af2239022ef7fcf332ed3e49f6edb5f7583b21506ff4bdc6",
+                size: 378368,
+            },
             shared_libs: [
                 "libc++",
                 "libcutils",
@@ -5102,6 +5204,11 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camera/node/com.nothing.node.watermark.so",
             ],
+            public_source: {
+                from: "Pong-Szmazwidi-1437d0f",
+                path: "proprietary/vendor/lib64/camera/node/com.nothing.node.watermark.so",
+                sha256: "8d37e3f8d4a9c5e53f1b95422dcce9b192a4dd6208059105f147082e4b721015",
+            },
             shared_libs: [
                 "libc++",
                 "libcutils",
@@ -5238,6 +5345,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.device@3.4-ext-impl.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.device@3.4-ext-impl.so",
+                sha256: "ca9552a1788566c8feef6148b709487fd3ce079adec1a3dce1fbae3bf43f87ef",
+                size: 465424,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.device@3.2",
                 "android.hardware.camera.device@3.3",
@@ -5324,6 +5445,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.device@3.5-ext-impl.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.device@3.5-ext-impl.so",
+                sha256: "667c2ad6b08922c7b20a7e0421c9a1e47cea553bdadf33f2961f7058ba8f261f",
+                size: 206400,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.device@3.2",
                 "android.hardware.camera.device@3.3",
@@ -5414,6 +5549,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.device@3.6-ext-impl.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.device@3.6-ext-impl.so",
+                sha256: "a4974954904f1c9a6e41540e3ce962f56f9ab4d0ff7fc1d8043698c1373a0314",
+                size: 279376,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.device@3.2",
                 "android.hardware.camera.device@3.3",
@@ -5555,6 +5704,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.4-external.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.4-external.so",
+                sha256: "25c91c63adbb0297fe287812e5802795b17dcf88ffe1d50bdd5213ed54b0ce0c",
+                size: 144024,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "camx.device@3.4-ext-impl",
                 "camx.device@3.5-ext-impl",
@@ -5611,6 +5774,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.4-impl.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.4-impl.so",
+                sha256: "fac14005fecf59ed315ffa9c2fb7724b3f0315a9b7ba96f389f5fa799888fe3b",
+                size: 30312,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "camx.provider@2.4-external",
                 "camx.provider@2.4-legacy",
@@ -5666,6 +5843,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.4-legacy.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.4-legacy.so",
+                sha256: "77ea468ae6d56f7bf6dfef2bb9ef0462a050f46e58733c256735398e40db4fb4",
+                size: 262344,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.common@1.0",
                 "android.hardware.camera.device@1.0",
@@ -5719,6 +5910,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.5-external.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.5-external.so",
+                sha256: "2fa130f1733f29458ef7baaf22ff6465835d8620160680504e8b5e22eedc4ee1",
+                size: 23848,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.provider@2.5",
                 "camx.device@3.4-ext-impl",
@@ -5778,6 +5983,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.5-legacy.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.5-legacy.so",
+                sha256: "414da2d56a365f85009ad1a74e17fd2770f693152ae0bc7f28951ab8426b0ad0",
+                size: 147664,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.provider@2.5",
                 "camx.provider@2.4-legacy",
@@ -5833,6 +6052,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.6-legacy.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.6-legacy.so",
+                sha256: "c8718512053971a046f7b4e895016e174fd21948de1be8b63e42024a9b18721b",
+                size: 156440,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.provider@2.5",
                 "android.hardware.camera.provider@2.6",
@@ -5890,6 +6123,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camx.provider@2.7-legacy.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camx.provider@2.7-legacy.so",
+                sha256: "da9fc4ae452fbc600e83b1951fd713ee07722157a921f02f7f9b836ca402039d",
+                size: 160944,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.provider@2.5",
                 "android.hardware.camera.provider@2.6",
@@ -8438,6 +8685,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/hw/camera.qcom.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/hw/camera.qcom.so",
+                sha256: "c02173506203728a50b61452ee7dc3989e2114ae98d6f455873c25a1f9721559",
+                size: 21298504,
+            },
             shared_libs: [
                 "libc++",
                 "libcutils",
@@ -8530,6 +8783,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/hw/com.qti.chi.override.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/hw/com.qti.chi.override.so",
+                sha256: "ad9dca538dbd641348d71897f5cfdd3d795154aa037f55b3be111ddbf59ffb9c",
+                size: 3987912,
+            },
             shared_libs: [
                 "libc++",
                 "libcutils",
@@ -10241,6 +10500,11 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libaacvibrator.so",
             ],
+            public_source: {
+                from: "Pong-Szmazwidi-2d9cdee",
+                path: "proprietary/vendor/lib64/libaacvibrator.so",
+                sha256: "333b1650ea738bb8d6d7b865800cd73ee683ad7c01715b7028922507cbf08b96",
+            },
             shared_libs: [
                 "liblog",
                 "libcutils",
@@ -10520,6 +10784,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libapengine.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libapengine.so",
+                sha256: "728dc2f5171afe9ac975c8d9a0eee63915e87b1aab03dc4b9e8cea10c9d222e6",
+                size: 306656,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "liblog",
                 "libcutils",
@@ -12241,6 +12519,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libdpps.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libdpps.so",
+                sha256: "9599f6ee99784dba29fe614dae8985f097fc577d52ae77bfcb1bea5e642ad037",
+                size: 1344872,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libdisp-aba",
@@ -12862,6 +13154,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libgamepoweroptfeature.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libgamepoweroptfeature.so",
+                sha256: "cde754323bf182cce414595cd9dea63af6d15751205972eb511724e555ad6bb5",
+                size: 158832,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libutils",
@@ -13174,6 +13480,17 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libgrpc++_unsecure_prebuilt.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libgrpc++_unsecure.so",
+                sha256: "a4d22cb5d5c3d59a655f1fd554bbb273eee8c6634d3f151ccaeb0fef87638ef9",
+                size: 1195384,
+                fixups: [
+                    {
+                        set_soname: "libgrpc++_unsecure_prebuilt.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "liblog",
                 "libc++",
@@ -13884,6 +14201,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/liblearningmodule.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/liblearningmodule.so",
+                sha256: "edaf60f04b69ca92edc8fb5efb82237238ca5f4ed6befad4662b17e671a68a97",
+                size: 208856,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "liblog",
                 "libc",
@@ -15521,6 +15852,11 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libmorpho_RawDeepDenoise.so",
             ],
+            public_source: {
+                from: "Pong-Szmazwidi-b55cfb3",
+                path: "proprietary/vendor/lib64/libmorpho_RawDeepDenoise.so",
+                sha256: "6704ae47162005066c17488c5755642ec1c5409d73d288cb16c4e63038d496f0",
+            },
             shared_libs: [
                 "liblog",
                 "libdl",
@@ -15545,6 +15881,17 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libmorpho_video_stabilizer.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libmorpho_video_stabilizer.so",
+                sha256: "b9965e94c423564c0042038cf11dced62d97d597f6acb7c7608f475e96bc0655",
+                size: 2999352,
+                fixups: [
+                    {
+                        add_needed: "libutils.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "libutils",
                 "libui",
@@ -16075,6 +16422,17 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libntcamallocator.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libntcamallocator.so",
+                sha256: "88c4cc65163299b41f06569350c91947f40d0e7f37db3f442dc1d6f9a2139ae0",
+                size: 19248,
+                fixups: [
+                    {
+                        add_needed: "libui_shim.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "libui_shim",
                 "libc++",
@@ -16463,6 +16821,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libntf.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libntf.so",
+                sha256: "65f64e04bfbfd314c1fe0fffe82dd3781f2164bf7bf6d0c4f3b7b9a06960eb26",
+                size: 11208,
+            },
             shared_libs: [
                 "libbase",
                 "liblog",
@@ -16980,6 +17344,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libpowercallback.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libpowercallback.so",
+                sha256: "d0da46e7d864bc8cea798d8f301f5b8473e24884090d7233569dd8b3aaecb8e0",
+                size: 29440,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "liblog",
                 "libcutils",
@@ -17017,6 +17395,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libpowercore.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libpowercore.so",
+                sha256: "f78697a41bc5d45168f12403eee0c58eaf0f45ed4f361a8012dde2339f8b2661",
+                size: 78608,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libutils",
@@ -17118,6 +17510,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libpsmoptfeature.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libpsmoptfeature.so",
+                sha256: "c6197cf1e3dcaf669e831125b75968e430d252e14974db5a7de13180e15da5f5",
+                size: 151008,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libutils",
@@ -17693,6 +18099,11 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libqcodec2_core.so",
             ],
+            public_source: {
+                from: "Pong-Szmazwidi-b55cfb3",
+                path: "proprietary/vendor/lib64/libqcodec2_core.so",
+                sha256: "118ce8c7cad07fc12db241b94c590569cdcb43ef92503fe4345b5b34d51aa31c",
+            },
             shared_libs: [
                 "libcodec2_shim",
                 "libutils",
@@ -19642,6 +20053,35 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libqtikeymint.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libqtikeymint.so",
+                sha256: "39ae1074ccfa1b0f71478adfe3f05545b27ba62c18802c32ce5c92a46d5515b3",
+                size: 254464,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "android.hardware.security.keymint-V1-ndk_platform.so",
+                            "android.hardware.security.keymint-V1-ndk.so",
+                        ],
+                    },
+                    {
+                        replace_needed: [
+                            "android.hardware.security.secureclock-V1-ndk_platform.so",
+                            "android.hardware.security.secureclock-V1-ndk.so",
+                        ],
+                    },
+                    {
+                        replace_needed: [
+                            "android.hardware.security.sharedsecret-V1-ndk_platform.so",
+                            "android.hardware.security.sharedsecret-V1-ndk.so",
+                        ],
+                    },
+                    {
+                        add_needed: "android.hardware.security.rkp-V1-ndk.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.security.rkp-V1-ndk",
                 "liblog",
@@ -20627,6 +21067,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libsnapdragoncolor-manager.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libsnapdragoncolor-manager.so",
+                sha256: "4140d7aade8a74b7d485f9788dbbc0a8a3a218e0c697afd3ba156ccc6f702cb4",
+                size: 148304,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "liblog",
                 "libcutils",
@@ -21130,6 +21584,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libstandbyfeature.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libstandbyfeature.so",
+                sha256: "7ebaed79b774d990bf59969decb88d08784936f256d06da16dc442585661a3c8",
+                size: 41648,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libutils",
@@ -21639,6 +22107,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libvendorscenariopoweroptfeature.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libvendorscenariopoweroptfeature.so",
+                sha256: "72e7d76e3119a59dc4f8bcc00af1512c34c68e524c7c4b5a31688874ec6d586e",
+                size: 62328,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libutils",
@@ -21700,6 +22182,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libvideooptfeature.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libvideooptfeature.so",
+                sha256: "38412b2429452ef9cfcac64baca12400cce0e82235ef936749e15aa8ad3c939f",
+                size: 108808,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libcutils",
                 "libutils",
@@ -22978,6 +23474,17 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/vendor.libdpmframework.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/vendor.libdpmframework.so",
+                sha256: "4e3fbdfad9d4ca577b454913e83263c89e64191bebbb01b22121e901e392c35e",
+                size: 356448,
+                fixups: [
+                    {
+                        add_needed: "libhidlbase_shim.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "libhidlbase_shim",
                 "libdiag",
@@ -23105,6 +23612,17 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/vendor.noth.hardware.camera-service-impl.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/vendor.noth.hardware.camera-service-impl.so",
+                sha256: "b9b2e5c6f6d61ad632d76e9214a6c02c067b56a8d250e247293f7443491e8d3c",
+                size: 57504,
+                fixups: [
+                    {
+                        add_needed: "libui_shim.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "libui_shim",
                 "libc++",
@@ -28644,6 +29162,20 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so",
+                sha256: "a88301c9c0dcbc15ea0ffdc469972d14316fce6511987a0e1777062d54a0cc7d",
+                size: 161032,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libprotobuf-cpp-full.so",
+                            "libprotobuf-cpp-full-21.7.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libprotobuf-cpp-full-21.7",
                 "libcutils",
@@ -28994,6 +29526,11 @@ android_app_import {
     name: "qcrilmsgtunnel",
     owner: "nothing",
     apk: "proprietary/system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk",
+    public_source: {
+        from: "Pong-Szmazwidi-5db45f2",
+        path: "proprietary/system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk",
+        sha256: "267017de6c2fb832717b59cb923672bed128e83acfe130e94f5a2e67566cceef",
+    },
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -29943,6 +30480,35 @@ cc_prebuilt_binary {
             srcs: [
                 "proprietary/vendor/bin/hw/android.hardware.security.keymint-service-qti",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/bin/hw/android.hardware.security.keymint-service-qti",
+                sha256: "6f759625e8f1463dcc4b282e04503df5c49c0c0835bb7dee7f3f2f46c41ba0e9",
+                size: 36840,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "android.hardware.security.keymint-V1-ndk_platform.so",
+                            "android.hardware.security.keymint-V1-ndk.so",
+                        ],
+                    },
+                    {
+                        replace_needed: [
+                            "android.hardware.security.secureclock-V1-ndk_platform.so",
+                            "android.hardware.security.secureclock-V1-ndk.so",
+                        ],
+                    },
+                    {
+                        replace_needed: [
+                            "android.hardware.security.sharedsecret-V1-ndk_platform.so",
+                            "android.hardware.security.sharedsecret-V1-ndk.so",
+                        ],
+                    },
+                    {
+                        add_needed: "android.hardware.security.rkp-V1-ndk.so",
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.security.rkp-V1-ndk",
                 "liblog",
@@ -30119,6 +30685,23 @@ cc_prebuilt_binary {
             srcs: [
                 "proprietary/vendor/bin/hw/vendor.noth.hardware.charge-service",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/bin/hw/vendor.noth.hardware.charge-service",
+                sha256: "a794050f7ac0e6cae22be9fe5680403e11c03ac7c4a8fe28f150ac48a2ec7930",
+                size: 104760,
+                fixups: [
+                    {
+                        add_needed: "libbase_shim.so",
+                    },
+                    {
+                        replace_needed: [
+                            "vendor.noth.hardware.charge-V1-ndk_platform.so",
+                            "vendor.noth.hardware.charge-V1-ndk.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "libbase_shim",
                 "libbase",
@@ -30150,6 +30733,20 @@ cc_prebuilt_binary {
             srcs: [
                 "proprietary/vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64",
+                sha256: "78400eabbfb6fe08dfa55a97f2ac420bc8860711a6ed8e8c063e494cd0eb5c01",
+                size: 47400,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "android.hardware.camera.provider@2.5",
                 "android.hardware.camera.provider@2.6",
@@ -31361,6 +31958,20 @@ cc_prebuilt_binary {
             srcs: [
                 "proprietary/vendor/bin/poweropt-service",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/bin/poweropt-service",
+                sha256: "4dcf45389f07a56f577d96a23e3b6681d717ea8cc9e49ab7c04e64defdf7896c",
+                size: 20512,
+                fixups: [
+                    {
+                        replace_needed: [
+                            "libtinyxml2.so",
+                            "libtinyxml2-v34.so",
+                        ],
+                    },
+                ],
+            },
             shared_libs: [
                 "liblog",
                 "libcutils",
@@ -31428,6 +32039,11 @@ cc_prebuilt_binary {
             srcs: [
                 "proprietary/vendor/bin/qcc-trd",
             ],
+            public_source: {
+                from: "Pong-Szmazwidi-b55cfb3",
+                path: "proprietary/vendor/bin/qcc-trd",
+                sha256: "210d6f6a321db28eda734507d449689931488b2d44a54474dd161f9acb439238",
+            },
             shared_libs: [
                 "libcutils",
                 "liblog",
@@ -32427,6 +33043,11 @@ cc_prebuilt_binary {
             srcs: [
                 "proprietary/system_ext/bin/sltntc",
             ],
+            public_source: {
+                from: "Pong-Szmazwidi-5db45f2",
+                path: "proprietary/system_ext/bin/sltntc",
+                sha256: "ed50c66cb3c3d0b1e4e19c5ebf00c1b44a03fc80d0aa2e2b333f77dbc8494609",
+            },
             shared_libs: [
                 "liblog",
                 "libcutils",
@@ -32516,4 +33137,240 @@ install_symlink {
     soc_specific: true,
     installed_location: "lib64/libq3dtools_adreno.so",
     symlink_target: "/vendor/lib64/egl/libq3dtools_adreno.so",
+}
+
+public_source_file {
+    src: "proprietary/odm/etc/aac_richtap.config",
+    from: "Pong-Szmazwidi-2d9cdee",
+    path: "proprietary/odm/etc/aac_richtap.config",
+    sha256: "90c170b529f1d1365542d844d533cf3cc0e09a0b9696cc2258bf274e0c594c81",
+}
+
+public_source_file {
+    src: "proprietary/system_ext/etc/seccomp_policy/tcmd.policy",
+    from: "Pong-Szmazwidi-07f29d8",
+    path: "proprietary/system_ext/etc/seccomp_policy/tcmd.policy",
+    sha256: "9f0efd9faf49fd335867eff3ae11c8a2b5c001b40dd15f78984420a731393579",
+}
+
+public_source_file {
+    src: "proprietary/system_ext/etc/sltntc/sltntc.conf",
+    from: "Pong-firmware",
+    path: "system_ext/etc/sltntc/sltntc.conf",
+    sha256: "102371dc36b30d975321b8d69fcd44fc63798e6206410ccbb1944b712f132607",
+    size: 2416,
+}
+
+public_source_file {
+    src: "proprietary/system_ext/etc/sltntc/sltntc_SM8475.conf",
+    from: "Pong-firmware",
+    path: "system_ext/etc/sltntc/sltntc_SM8475.conf",
+    sha256: "448dc61044ba251f9b7e19f24c41e21c14c20d7d8de21b6e1bb298da0da4e6dc",
+    size: 1616,
+}
+
+public_source_file {
+    src: "proprietary/vendor/etc/acdbdata/waipio_qrd/QRD_acdb_cal.acdb",
+    from: "Pong-Szmazwidi-1437d0f",
+    path: "proprietary/vendor/etc/acdbdata/waipio_qrd/QRD_acdb_cal.acdb",
+    sha256: "c33374b77e9d4c9ef47d0c788838f4912673e7ececc2ec23d9e5e391cf32eb6b",
+}
+
+public_source_file {
+    src: "proprietary/vendor/etc/acdbdata/waipio_qrd/QRD_workspaceFileXml.qwsp",
+    from: "Pong-Thunderstorm1708-7724eb8",
+    path: "proprietary/vendor/etc/acdbdata/waipio_qrd/QRD_workspaceFileXml.qwsp",
+    sha256: "1ef0d6a51ecb3463d73b4c556b5bb168f67f62b1c423fb6a4b0c08e0663e05a5",
+}
+
+public_source_file {
+    src: "proprietary/vendor/etc/camera/nothing_pipeline.bin",
+    from: "Pong-firmware",
+    path: "vendor/etc/camera/nothing_pipeline.bin",
+    sha256: "5e4dcc03ffb944b8b511d5114ef707321931e53cd10ea2f2df7430d07f6bee6c",
+    size: 50017,
+}
+
+public_source_file {
+    src: "radio/abl.img",
+    from: "Pong-firmware-radio",
+    path: "abl",
+    sha256: "4bdd3f46b11fdfcd9635b215a63713070326e83bb13f3679f128e5e4a95628d2",
+    size: 958464,
+}
+
+public_source_file {
+    src: "radio/aop.img",
+    from: "Pong-firmware-radio",
+    path: "aop",
+    sha256: "6042a87c7e6b92362f6ae1ce15c635e7aded386f79d917a066b6686c759e5c34",
+    size: 237568,
+}
+
+public_source_file {
+    src: "radio/aop_config.img",
+    from: "Pong-firmware-radio",
+    path: "aop_config",
+    sha256: "f4d1dba348378b3875f6264213a419789e571080375f25bc50082ac9f23c7697",
+    size: 16384,
+}
+
+public_source_file {
+    src: "radio/bluetooth.img",
+    from: "Pong-firmware-radio",
+    path: "bluetooth",
+    sha256: "44d744b6a6322dcf47956063d95920c47848b08d00c39a1bc632a65458c8cbd1",
+    size: 2076672,
+}
+
+public_source_file {
+    src: "radio/cpucp.img",
+    from: "Pong-firmware-radio",
+    path: "cpucp",
+    sha256: "99b0bd159f7b7ed788856ff793e3e14f9dbb7ca5bc6474d8d373b304121e0b17",
+    size: 159744,
+}
+
+public_source_file {
+    src: "radio/devcfg.img",
+    from: "Pong-firmware-radio",
+    path: "devcfg",
+    sha256: "da30efbfefb438dccf2820df7080758f0f59fd6374fd0a67b388f13a95d5980f",
+    size: 57344,
+}
+
+public_source_file {
+    src: "radio/dsp.img",
+    from: "Pong-firmware-radio",
+    path: "dsp",
+    sha256: "0944970ac82e4c6af6534dfae9e5734a23dd794acb4426f7c6446aec9477a99d",
+    size: 67108864,
+}
+
+public_source_file {
+    src: "radio/featenabler.img",
+    from: "Pong-firmware-radio",
+    path: "featenabler",
+    sha256: "3b39c3ded3315b8b0a1f2aa09f43ca03e3d66d3593bd6d3b50b9b03cfa04513a",
+    size: 98304,
+}
+
+public_source_file {
+    src: "radio/hyp.img",
+    from: "Pong-firmware-radio",
+    path: "hyp",
+    sha256: "50c55ac4f08163c37775ef53cc63931a7e5ad722677c35246d8e6f87a9cb3d1a",
+    size: 1257472,
+}
+
+public_source_file {
+    src: "radio/imagefv.img",
+    from: "Pong-firmware-radio",
+    path: "imagefv",
+    sha256: "a32a64f3b032a07d488414c84b96ea6bb1888ff926e6dee0f9ea1bad73c7c91b",
+    size: 532480,
+}
+
+public_source_file {
+    src: "radio/keymaster.img",
+    from: "Pong-firmware-radio",
+    path: "keymaster",
+    sha256: "bd35bca0c1e5df45e093beda73faa12dd2024752fdf1114db1f117853cc77506",
+    size: 372736,
+}
+
+public_source_file {
+    src: "radio/modem.img",
+    from: "Pong-firmware-radio",
+    path: "modem",
+    sha256: "3ec1ea427da82e0ff4be4e2aed321babba7df4c21395c9752ae51299f91ae951",
+    size: 206573568,
+}
+
+public_source_file {
+    src: "radio/multiimgoem.img",
+    from: "Pong-firmware-radio",
+    path: "multiimgoem",
+    sha256: "bc494470b7d0f15b0be784bd1b85546ffa95dfb2de4cc8a071618664a11e707b",
+    size: 12288,
+}
+
+public_source_file {
+    src: "radio/multiimgqti.img",
+    from: "Pong-firmware-radio",
+    path: "multiimgqti",
+    sha256: "3a1c8ca346610c4e0eb3814eb081d6667f34eb04e466b8e604d02294aa4bbf7d",
+    size: 12288,
+}
+
+public_source_file {
+    src: "radio/qupfw.img",
+    from: "Pong-firmware-radio",
+    path: "qupfw",
+    sha256: "0c4160be2d38906b23e621865afdef793560b971431901c5a8c9b4e54d49344f",
+    size: 53248,
+}
+
+public_source_file {
+    src: "radio/qweslicstore.img",
+    from: "Pong-firmware-radio",
+    path: "qweslicstore",
+    sha256: "879c097b7daf3936d6c2371e56ca0695e9e23c55a307db1d9b936d3d79f4975e",
+    size: 262144,
+}
+
+public_source_file {
+    src: "radio/shrm.img",
+    from: "Pong-firmware-radio",
+    path: "shrm",
+    sha256: "0c3ddaea454fb27331d6b36abfc30f9fa7f7a2800dbdc3b6b5bf187107456d01",
+    size: 65536,
+}
+
+public_source_file {
+    src: "radio/tz.img",
+    from: "Pong-firmware-radio",
+    path: "tz",
+    sha256: "0a91b0c681eb96458f8a306833ff4844990ab34545a9da5d1b1442f927026e71",
+    size: 3919872,
+}
+
+public_source_file {
+    src: "radio/uefi.img",
+    from: "Pong-firmware-radio",
+    path: "uefi",
+    sha256: "848bf94e7f18d331053dc08780710fb3151f2e2dd05369e1fc730dce9230fb6b",
+    size: 2760704,
+}
+
+public_source_file {
+    src: "radio/uefisecapp.img",
+    from: "Pong-firmware-radio",
+    path: "uefisecapp",
+    sha256: "98bed79538e0fa1b6809974a2e721a5bf8ec85db16b7eae78e43debe228c7e09",
+    size: 176128,
+}
+
+public_source_file {
+    src: "radio/xbl.img",
+    from: "Pong-firmware-radio",
+    path: "xbl",
+    sha256: "d050389787f9cf984256c708934b068922fbfa00c11b1b7ba4150314b89208b3",
+    size: 1093632,
+}
+
+public_source_file {
+    src: "radio/xbl_config.img",
+    from: "Pong-firmware-radio",
+    path: "xbl_config",
+    sha256: "193ea43557543cd18f243e1a54bacd89c655248532df2d90101a28a2b9e84e19",
+    size: 110592,
+}
+
+public_source_file {
+    src: "radio/xbl_ramdump.img",
+    from: "Pong-firmware-radio",
+    path: "xbl_ramdump",
+    sha256: "709cfe1b96d78dd8893734c4206b028904c66f8ecbb1892c8e6df7e03287ebf8",
+    size: 815104,
 }
