@@ -626,6 +626,8 @@ PRODUCT_COPY_FILES += \
     vendor/nothing/Pong/proprietary/vendor/gpu/kbc/sequence_manifest.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/sequence_manifest.bin \
     vendor/nothing/Pong/proprietary/vendor/gpu/kbc/unified_kbcs_64.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/unified_kbcs_64.bin \
     vendor/nothing/Pong/proprietary/vendor/gpu/kbc/unified_ksqs.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/unified_ksqs.bin \
+    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_calibration_wt.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_calibration_wt.bin \
+    vendor/nothing/Pong/proprietary/vendor/lib64/camera/arcsoft_dualcam_calibration.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/arcsoft_dualcam_calibration.bin \
     vendor/nothing/Pong/proprietary/vendor/lib64/camera/com.qti.sensormodule.agenda_qtech_imx615_front.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/com.qti.sensormodule.agenda_qtech_imx615_front.bin \
     vendor/nothing/Pong/proprietary/vendor/lib64/camera/com.qti.sensormodule.agenda_qtech_imx890_wide.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/com.qti.sensormodule.agenda_qtech_imx890_wide.bin \
     vendor/nothing/Pong/proprietary/vendor/lib64/camera/com.qti.sensormodule.agenda_qtech_s5kjn1_uw.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/camera/com.qti.sensormodule.agenda_qtech_s5kjn1_uw.bin \
@@ -709,6 +711,7 @@ PRODUCT_PACKAGES += \
     com.qti.sensor.s5k5e9yu05 \
     com.qti.sensor.s5k5e9yx04 \
     com.qti.sensor.s5kjd1sp \
+    com.arcsoft.node.smooth_transition \
     com.bots.node.vendortagwrite \
     com.morpho.node.previeweis \
     com.morpho.node.videoeis \
@@ -936,6 +939,10 @@ PRODUCT_PACKAGES += \
     libalCFR \
     libapengine \
     libappclassifier \
+    libarcsoft_base_utils \
+    libarcsoft_dual_sat \
+    libarcsoft_dual_zoomtranslator \
+    libarcsoft_mcxmflpolicy \
     libaudio_log_utils \
     libbacklight-calib \
     libbatching \
