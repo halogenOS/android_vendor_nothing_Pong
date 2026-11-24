@@ -2732,6 +2732,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/camera/components/com.arcsoft.node.smooth_transition.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/camera/components/com.arcsoft.node.smooth_transition.so",
+                sha256: "8846312f5b6e0f39eb681042102223dfa7668f66dcfeb219c41095c4c4f48065",
+                size: 83552,
+            },
             shared_libs: [
                 "libcutils",
                 "libcamera_metadata",
@@ -12456,6 +12462,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libarcsoft_base_utils.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libarcsoft_base_utils.so",
+                sha256: "de4725666394bc16d96df819d6f45851a4a0f31ddbb243291f76bbd53dbb8b7a",
+                size: 23280,
+            },
             shared_libs: [
                 "libcutils",
                 "liblog",
@@ -12481,6 +12493,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libarcsoft_dual_sat.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libarcsoft_dual_sat.so",
+                sha256: "00b029e02a1ef44a108a35ec31a14e910844698495f2219e8c79785314a1e4b8",
+                size: 161520,
+            },
             shared_libs: [
                 "libcutils",
                 "libcamera_metadata",
@@ -12511,6 +12529,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libarcsoft_dual_zoomtranslator.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libarcsoft_dual_zoomtranslator.so",
+                sha256: "677c743b65a3bd05fad445ee05607afa1ae0bac32f509d6608c79b010655b108",
+                size: 82744,
+            },
             shared_libs: [
                 "libcutils",
                 "libchilog",
@@ -12538,6 +12562,12 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libarcsoft_mcxmflpolicy.so",
             ],
+            public_source: {
+                from: "Pong-firmware",
+                path: "vendor/lib64/libarcsoft_mcxmflpolicy.so",
+                sha256: "3befb13a6090daeaf3d305dd4a79040d2013c9c81b74376f21d9e8acee38ab90",
+                size: 35744,
+            },
             shared_libs: [
                 "libcutils",
                 "libcamera_metadata",
@@ -44997,6 +45027,22 @@ public_source_file {
     path: "vendor/lib64/camera/imx588.pb",
     sha256: "f6439f9b48ee1104419a9c754e92c10a9c20c804be5975d5ef3d70942f45368d",
     size: 29564,
+}
+
+public_source_file {
+    src: "proprietary/vendor/lib64/camera/arcsoft_calibration_wt.bin",
+    from: "Pong-firmware",
+    path: "vendor/lib64/camera/arcsoft_calibration_wt.bin",
+    sha256: "8376b14266b7cf72ddb49ab5130f883f5c6b73905106fc0effd5d58777d7aa8a",
+    size: 2048,
+}
+
+public_source_file {
+    src: "proprietary/vendor/lib64/camera/arcsoft_dualcam_calibration.bin",
+    from: "Pong-firmware",
+    path: "vendor/lib64/camera/arcsoft_dualcam_calibration.bin",
+    sha256: "48ee3db70c9617ed10b8c9643700c983705096354e4bf41069663ce8717fe4f9",
+    size: 2048,
 }
 
 public_source_file {
